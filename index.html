@@ -19,11 +19,16 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/fflate.module.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/meshopt_decoder.module.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin>
-<script type="module" src="app.0648738460.js"></script>
+<script type="module" src="app.5b0215d6a9.js"></script>
 <script>(()=>{const q=new URLSearchParams(location.search),k=window.DecompressionStream&&q.get('pack')!=='0',p=matchMedia('(pointer: coarse)').matches,g=q.get('part')==='buttons'?'buttons':'silencer',t=innerWidth/innerHeight<.9?'m':'d',F=window.DB_FILES||{},G=window.DB_PRE={},add=(u,hi)=>{if(/json$|^models|^tex\/\w*edge/.test(u)){const a=F[u]||u;(G[a]=fetch(a,{priority:hi?'high':'low'})).catch(()=>{});return}const l=document.createElement('link');l.rel=/js$/.test(u)?'modulepreload':'preload';if(l.rel==='preload')l.as='image';l.crossOrigin='anonymous';l.fetchPriority=hi?'high':'low';l.href=F[u]||u;document.head.append(l)};
 ['assets/back.json','assets/title.json','assets/back_'+t+'.png','assets/rib_'+t+'.png','assets/title_'+t+'.png','assets/title_'+t+'_l.png','assets/title_'+t+'_w.png'].forEach(u=>add(u,1));
 ({"silencer":["models/silencer.look.json","tex/sil_edge.png","tex/sil_edge_big.png","models/silencer.parts.json","models/silencer_gi.png","models/silencer_mir.png","tex/scratch2.webp","tex/logo.webp","tex/scratch_m.webp","tex/db_sdf.webp","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lights/RectAreaLightUniformsLib.js","https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/lights/RectAreaLightTexturesLib.js"],"buttons":["models/buttons.look.json","tex/btn_edge.png","tex/btn_red_edge.png","models/buttons.parts.json","tex/scratch2.webp","tex/logo.webp","tex/scratch_m.webp","tex/db_sdf.webp"]}[g].concat((L=>k&&L[1].length?L[1]:L[0])({"silencer":{"d":[["models/silencer.glb"],["models/silencer.light.glb"]],"m":[["models/silencer_phone.glb","models/silencer_phone_lod.glb"],["models/silencer_phone.light.glb"]]},"buttons":{"d":[["models/buttons.glb"],[]],"m":[["models/buttons_phone.glb"],[]]}}[g][p?'m':'d']))).forEach(u=>add(u,/js(on)?$/.test(u)))})()</script>
-<meta name="build" content="2026-12-30-d0207dc">
+<meta name="build" content="2026-12-31-1e2556e">
+<script>/* Телефон открыл страницу из своей памяти, а на сайте уже новая версия (отчёт iPhone 31.12: через пять часов после выхода 64 открылась 62). Сверяем метку версии с живой страницей и один раз перечитываем.
+   Ответ пришёл сразу - до первого кадра; позже 1,2 с - не на глазах, а когда вкладку спрячут. Две отметки об одной и той же версии не бывает: по кругу не ходит. ?svezh=0 - выключить */
+(() => { try { const m = document.querySelector('meta[name="build"]'), old = m && m.content, t0 = performance.now(), q = new URLSearchParams(location.search); if (!old || self !== top || !/^https?:$/.test(location.protocol) || q.get('svezh') === '0') return;
+  fetch(location.pathname, { cache: 'no-store', credentials: 'same-origin' }).then((r) => r.ok ? r.text() : '').then((h) => { const n = /<meta name="build" content="([\w.-]+)"/.exec(h), v = n && n[1]; if (!v || v === old || sessionStorage.getItem('db-svezh') === v) return;
+    const go = () => { sessionStorage.setItem('db-svezh', v); location.reload(); }; if (performance.now() - t0 < 1200) go(); else document.addEventListener('visibilitychange', () => { if (document.hidden) go(); }, { once: true }); }).catch(() => {}); } catch (e) { /* нет памяти вкладки или сети - остаёмся как есть */ } })();</script>
 </head>
 <body>
 <h1 class="sr">DB Silencer</h1>
