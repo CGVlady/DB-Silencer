@@ -1,0 +1,2 @@
+// Это скрипт прошлой версии, его больше нет. Сюда приходит только старая страница из памяти браузера: перечитываем её целиком, не чаще раза в 10 минут (та же отметка, что в index.html)
+try { const n = Date.now(); if (n - (+sessionStorage.getItem('db-svezh') || 0) >= 6e5) { sessionStorage.setItem('db-svezh', n); location.reload(); } } catch (e) { /* память вкладки закрыта: повтор не отследить */ }
